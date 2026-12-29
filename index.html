@@ -20,87 +20,124 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 background: var(--bg);
 color: var(--text);
 line-height: 1.5;
-padding: 28px 16px 56px;
+padding: 20px 14px 48px;
+overflow-x: hidden;
 }
-.app { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
+.app { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
 header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-header h1 { font-size: 1.6rem; letter-spacing: -0.02em; }
-header p { color: var(--muted); font-size: 0.92rem; }
+header h1 { font-size: 1.55rem; letter-spacing: -0.02em; }
+header p { color: var(--muted); font-size: 0.88rem; }
 .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .tab-btn {
-font: inherit; font-size: 0.9rem; font-weight: 600; padding: 8px 14px;
+font: inherit; font-size: 0.86rem; font-weight: 600; padding: 8px 14px;
 border-radius: 999px; border: 1px solid var(--border); background: var(--card);
-color: var(--text); cursor: pointer;
+color: var(--text); cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
 }
 .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.pager-viewport {
+width: 100%;
+overflow: hidden;
+border-radius: 16px;
+}
+.pager-track {
+display: flex;
+width: 200%;
+align-items: flex-start;
+will-change: transform;
+transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pager-track.dragging { transition: none; }
+.pager-page {
+width: 50%;
+flex: 0 0 50%;
+padding: 1px;
+}
 .card {
 background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-padding: 22px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+padding: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+display: grid; gap: 14px;
 }
-.view { display: none; gap: 18px; }
-.view.active { display: grid; }
-.group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
-.group-tile {
-border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-background: #fff; cursor: pointer; text-align: left;
+.section-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.swipe-tip { font-size: 0.78rem; color: var(--muted); }
+.group-list { display: grid; gap: 12px; }
+.group-block {
+border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff;
+}
+.group-toggle {
+width: 100%; border: none; background: #fff; cursor: pointer; text-align: left;
+display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px;
+}
+.group-toggle:hover { background: #f8f9fc; }
+.group-toggle-left { display: flex; align-items: center; gap: 12px; }
+.group-swatch {
+width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.group-meta strong { display: block; font-size: 1rem; color: var(--text); }
+.group-meta span { font-size: 0.8rem; color: var(--muted); }
+.chevron { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.shade-matrix {
+display: none;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: 10px;
+padding: 14px;
+border-top: 1px solid var(--border);
+background: #fafbfe;
+}
+.group-block.open .shade-matrix { display: grid; }
+.shade-tile {
+aspect-ratio: 1 / 1;
+width: 100%;
+border-radius: 10px;
+border: 1px solid rgba(0, 0, 0, 0.14);
+cursor: pointer;
+box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
-.group-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
-.group-swatch { height: 96px; width: 100%; }
-.group-meta { padding: 12px 14px; }
-.group-meta strong { display: block; font-size: 1rem; }
-.group-meta span { font-size: 0.82rem; color: var(--muted); }
-.shade-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-.shade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.shade-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; display: grid; }
-.shade-color { height: 82px; width: 100%; }
-.shade-body { padding: 12px; display: grid; gap: 6px; }
-.shade-body strong { font-size: 0.98rem; }
-.code-line {
-font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-font-size: 0.78rem; color: var(--muted); background: #f4f5f9;
-padding: 4px 8px; border-radius: 6px; display: flex; justify-content: space-between;
+.shade-tile:hover, .shade-tile:focus-visible {
+transform: scale(1.06);
+box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+outline: none;
 }
-.shade-actions { display: flex; gap: 6px; margin-top: 4px; }
 button.btn {
-font: inherit; font-size: 0.84rem; font-weight: 600; padding: 7px 12px;
+font: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 12px;
 border-radius: 8px; border: none; background: var(--accent); color: #fff; cursor: pointer;
 }
 button.btn:hover { background: var(--accent-dark); }
 button.btn-light {
-font: inherit; font-size: 0.82rem; font-weight: 600; padding: 6px 10px;
+font: inherit; font-size: 0.8rem; font-weight: 600; padding: 7px 11px;
 border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer;
 }
 button.btn-light:hover { background: #f3f4f8; }
-.wheel-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 24px; align-items: start; }
+.wheel-layout { display: grid; grid-template-columns: minmax(260px, 320px) 1fr; gap: 22px; align-items: start; }
 @media (max-width: 720px) { .wheel-layout { grid-template-columns: 1fr; } }
 .wheel-column { display: grid; gap: 12px; justify-items: center; }
 .wheel-stage {
-position: relative; width: 300px; height: 300px; border-radius: 50%;
+position: relative; width: 290px; height: 290px; border-radius: 50%;
 box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 touch-action: none; cursor: crosshair; user-select: none;
 }
-#color-wheel { width: 300px; height: 300px; border-radius: 50%; display: block; }
+#color-wheel { width: 290px; height: 290px; border-radius: 50%; display: block; }
 #pin-layer { position: absolute; inset: 0; pointer-events: none; }
 .pin {
 position: absolute; width: 26px; height: 26px; margin-left: -13px; margin-top: -13px;
 border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
 display: flex; align-items: center; justify-content: center;
 font-size: 0.7rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-pointer-events: auto; cursor: grab; touch-action: none; transition: transform 0.1s ease;
+pointer-events: auto; cursor: grab; touch-action: none;
 }
 .pin:active { cursor: grabbing; }
 .pin.selected { transform: scale(1.22); box-shadow: 0 0 0 2px #171a23, 0 4px 12px rgba(0, 0, 0, 0.4); z-index: 2; }
-.slider-wrap { width: 300px; display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.slider-wrap { width: 290px; display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 .slider-wrap input { width: 100%; accent-color: var(--accent); }
 .finder-form { display: flex; gap: 8px; flex-wrap: wrap; }
-.finder-form input { flex: 1; min-width: 190px; font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; }
-.hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
-.error { font-size: 0.84rem; color: #b91c1c; margin-top: 6px; min-height: 1.2em; }
-.pin-list { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+.finder-form input { flex: 1; min-width: 180px; font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+.error { font-size: 0.84rem; color: #b91c1c; min-height: 1.2em; }
+.pin-list { list-style: none; display: grid; gap: 8px; margin-top: 6px; }
 .pin-item {
 border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; cursor: pointer;
 }
 .pin-item.selected { border-color: var(--text); background: #f8f9fc; }
 .pin-item-left { display: flex; align-items: center; gap: 10px; }
@@ -109,176 +146,243 @@ width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0
 display: flex; align-items: center; justify-content: center;
 font-size: 0.72rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); flex-shrink: 0;
 }
-.pin-meta small { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 0.75rem; }
+.pin-meta small { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 0.74rem; }
+.shade-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.sheet-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.42);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s ease;
+z-index: 40;
+}
+.sheet-backdrop.open {
+opacity: 1;
+pointer-events: auto;
+}
+.shade-sheet {
+position: fixed;
+left: 14px;
+right: 14px;
+bottom: 0;
+max-width: 560px;
+margin: 0 auto;
+max-height: calc(100vh - 64px);
+max-height: calc(100dvh - 64px);
+overflow-y: auto;
+background: #fff;
+border: 1px solid var(--border);
+border-bottom: none;
+border-radius: 22px 22px 0 0;
+box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.22);
+padding: 14px 18px 24px;
+display: grid;
+gap: 14px;
+transform: translateY(105%);
+transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+z-index: 50;
+}
+.shade-sheet.open {
+transform: translateY(0);
+}
+.sheet-topbar {
+display: flex;
+justify-content: center;
+padding-bottom: 4px;
+border-bottom: 1px solid var(--border);
+}
+.sheet-back-btn {
+font: inherit;
+font-size: 0.9rem;
+font-weight: 700;
+padding: 6px 16px;
+border-radius: 999px;
+border: 1px solid var(--border);
+background: #f4f5f9;
+color: var(--text);
+cursor: pointer;
+}
+.sheet-back-btn:hover { background: #e8ecf5; }
+.sheet-swatch {
+height: 112px;
+width: 100%;
+border-radius: 14px;
+border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.sheet-origin {
+font-size: 0.85rem;
+color: var(--muted);
+background: #f5f6fa;
+padding: 9px 12px;
+border-radius: 10px;
+}
+.sheet-codes { display: grid; gap: 6px; }
+.code-line {
+font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+font-size: 0.82rem;
+background: #f4f5f9;
+padding: 7px 10px;
+border-radius: 8px;
+display: flex;
+justify-content: space-between;
+}
 </style>
 </head>
 <body>
 <main class="app">
 <header>
 <div>
-<h1>MyColorWheel</h1>
-<p>Browse rainbow color groups, inspect named shades, and drag dots on the wheel.</p>
+<h1>My Color Wheel</h1>
+<p>Tap any square in a 5×5 group for details.Drag sideways to slide to the Color Circle.</p>
 </div>
 <nav class="nav-tabs" aria-label="Pages">
-<button class="tab-btn active" data-view="groups">1. Rainbow Groups</button>
-<button class="tab-btn" data-view="shades" id="shades-tab">2. Specific Shades</button>
-<button class="tab-btn" data-view="wheel">3. Color Circle (<span id="pin-count">2</span>)</button>
+<button class="tab-btn active" data-index="0" type="button">1. Color Groups</button>
+<button class="tab-btn" data-index="1" type="button">2. Color Circle (<span id="pin-count">2</span>)</button>
 </nav>
 </header>
 
-<section id="view-groups" class="view active card">
-<h2>Choose a main rainbow color</h2>
-<div id="group-grid" class="group-grid"></div>
+<div class="pager-viewport" id="pager-viewport">
+<div class="pager-track" id="pager-track">
+<section class="pager-page" aria-label="Rainbow Colors">
+<div class="card">
+<div class="section-top">
+<h2>Color Groups</h2>
+<span class="swipe-tip">Swipe left or right to slide to Color Circle</span>
+</div>
+<div id="group-list" class="group-list"></div>
+</div>
 </section>
 
-<section id="view-shades" class="view card">
-<div class="shade-header">
-<div>
-<h2 id="shade-title">Red shades</h2>
-<p class="hint">Copy a code or drop any shade directly onto the color circle.</p>
-</div>
-<div style="display:flex; gap:8px;">
-<button class="btn-light" id="back-to-groups" type="button">Back to Rainbow</button>
-<button class="btn" id="open-wheel-btn" type="button">Open Color Circle</button>
-</div>
-</div>
-<div id="shade-grid" class="shade-grid"></div>
-</section>
-
-<section id="view-wheel" class="view card">
+<section class="pager-page" aria-label="Color Circle">
+<div class="card">
 <div class="wheel-layout">
 <div class="wheel-column">
-<div class="wheel-stage" id="wheel-stage" title="Drag any dot or click the wheel to pick a color">
-<canvas id="color-wheel" width="300" height="300"></canvas>
+<div class="wheel-stage" id="wheel-stage" title="Drag any dot or tap the wheel">
+<canvas id="color-wheel" width="290" height="290"></canvas>
 <div id="pin-layer"></div>
 </div>
 <label class="slider-wrap">
-<span>Wheel brightness: <strong id="brightness-label">100%</strong></span>
+<span>Color brightness: <strong id="brightness-label">100%</strong></span>
 <input id="brightness-slider" type="range" min="20" max="100" value="100" />
 </label>
 </div>
-<div>
-<h2>Multi-pin color circle</h2>
-<p class="hint" style="margin-bottom:10px;">
-Grab and drag any numbered dot directly on the wheel to pick a color, or type a name (<strong>Rose Red</strong>, <strong>Blood Red</strong>), HEX (<code>#880808</code>), or RGB (<code>136, 8, 8</code>).
+<div style="display:grid; gap:10px;">
+<div class="section-top">
+<h2>Multi-pin Color Wheel</h2>
+<span class="swipe-tip">Swipe left or right to slide back</span>
+</div>
+<p class="hint">
+Drag any numbered dot directly on the wheel, or enter a shade name, CSS color, HEX (<code>#880808</code>), or RGB (<code>136, 8, 8</code>).
 </p>
 <form id="finder-form" class="finder-form">
-<input id="color-query" type="text" list="color-suggestions" placeholder="e.g., Blood Red, #c21e56, or 0, 128, 128" required />
+<input id="color-query" type="text" list="color-suggestions" placeholder="e.g., Blood Red, misty rose, #c21e56" required />
 <datalist id="color-suggestions"></datalist>
-<button class="btn" type="submit">Add circle</button>
+<button class="btn" type="submit">Add Pin</button>
 <button class="btn-light" id="clear-pins-btn" type="button">Clear all</button>
 </form>
 <p id="finder-error" class="error"></p>
+
+
 <ul id="pin-list" class="pin-list"></ul>
 </div>
 </div>
+</div>
 </section>
+</div>
+</div>
 </main>
 
+<div id="sheet-backdrop" class="sheet-backdrop"></div>
+<aside id="shade-sheet" class="shade-sheet" aria-label="Shade details">
+<div class="sheet-topbar">
+<button id="sheet-back-btn" class="sheet-back-btn" type="button">Back ↓</button>
+</div>
+<div id="sheet-swatch" class="sheet-swatch"></div>
+<h3 id="sheet-title">Rose Red</h3>
+<p id="sheet-origin" class="sheet-origin"></p>
+<div class="sheet-codes">
+<div class="code-line"><span>HEX</span><strong id="sheet-hex">#C21E56</strong></div>
+<div class="code-line"><span>RGB</span><strong id="sheet-rgb">rgb(194, 30, 86)</strong></div>
+</div>
+<div id="sheet-actions" class="shade-actions"></div>
+</aside>
+
 <script>
-const RAINBOW_GROUPS = [
+
+
+
+
+const RAW_GROUPS = [
 {
 id: "red",
 label: "Red",
 preview: "#dc2626",
-shades: [
-{ name: "Rose Red", hex: "#c21e56" },
-{ name: "Blood Red", hex: "#880808" },
-{ name: "Crimson", hex: "#dc143c" },
-{ name: "Ruby Red", hex: "#9b111e" },
-{ name: "Coral Red", hex: "#ff4040" },
-{ name: "Burgundy", hex: "#800020" }
- ]
+originNote: "Warm long-wavelength tones drawn from crimson dyes, berries, and iron-rich clay.",
+items: "Rose Red:#c21e56|Blood Red:#880808|Crimson:#dc143c|Ruby Red:#9b111e|Coral Red:#ff4040|Burgundy:#800020|Scarlet:#ff2400|Carmine:#960018|Cherry Red:#d2042d|Brick Red:#cb4154|Salmon Red:#fa8072|Garnet:#733635|Vermilion:#e34234|Cardinal:#c41e3a|Poppy Red:#e35335|Raspberry:#e30b5c|Merlot:#73343a|Maroon:#800000|Strawberry:#fc5a8d|Hibiscus:#b6316c|Tomato Red:#ff6347|Oxblood:#4a0000|Claret:#7f1734|Watermelon:#fc6c85|Venetian Red:#c80815"
 },
 {
 id: "orange",
 label: "Orange",
 preview: "#f97316",
-shades: [
-{ name: "Tangerine", hex: "#f28500" },
-{ name: "Burnt Orange", hex: "#cc5500" },
-{ name: "Peach Orange", hex: "#ffcc99" },
-{ name: "Amber", hex: "#ffbf00" },
-{ name: "Pumpkin", hex: "#ff7518" },
-{ name: "Rust", hex: "#b7410e" }
- ]
+originNote: "Citrus, spice, and baked-earth hues bridging red and yellow.",
+items: "Tangerine:#f28500|Burnt Orange:#cc5500|Peach:#ffcc99|Amber:#ffbf00|Pumpkin:#ff7518|Rust:#b7410e|Apricot:#fbceb1|Terracotta:#e2725b|Persimmon:#ec5800|Mandarin:#f37a48|Copper:#b87333|Cinnamon:#d2691e|Carrot:#ed9121|Mango:#ff8243|Papaya:#ffefd5|Sienna:#a0522d|Clay:#b66a50|Bronze:#cd7f32|Coral:#ff7f50|Canteloupe:#ffa62f|Ginger:#b06500|Sunset:#fd5e53|Clementine:#e96e00|Marmalade:#d16002|Nectarine:#ff8c69"
 },
 {
 id: "yellow",
 label: "Yellow",
 preview: "#eab308",
-shades: [
-{ name: "Lemon Yellow", hex: "#fff44f" },
-{ name: "Canary Yellow", hex: "#ffef00" },
-{ name: "Mustard", hex: "#ffdb58" },
-{ name: "Gold", hex: "#ffd700" },
-{ name: "Butter Yellow", hex: "#fff1a8" },
-{ name: "Ochre", hex: "#cc7722" }
-]
+originNote: "High-brightness tones inspired by sunlight, citrus zest, pollen, and mineral ochre.",
+items: "Lemon:#fff44f|Canary:#ffef00|Mustard:#ffdb58|Gold:#ffd700|Butter:#fff1a8|Ochre:#cc7722|Honey:#eb9605|Saffron:#f4c430|Dandelion:#f0e130|Cream:#fffdd0|Flax:#eedc82|Marigold:#eaa221|Banana:#ffe135|Corn:#fbec5d|Vanilla:#f3e5ab|Champagne:#f7e7ce|Straw:#e4d96f|Turmeric:#e6b800|Pineapple:#f6d55c|Citrine:#e4d00a|Sunflower:#ffda03|Jasmine:#f8de7e|Sand:#c2b280|Mimosa:#f5e050|Chartreuse Gold:#dfff00"
 },
 {
 id: "green",
 label: "Green",
 preview: "#16a34a",
-shades: [
-{ name: "Emerald Green", hex: "#50c878" },
-{ name: "Forest Green", hex: "#228b22" },
-{ name: "Mint Green", hex: "#98ff98" },
-{ name: "Olive Green", hex: "#808000" },
-{ name: "Sage Green", hex: "#9caf88" },
-{ name: "Jade", hex: "#00a86b" }
-]
+originNote: "Chlorophyll foliage, gemstones, and coastal mineral pigments.",
+items: "Emerald:#50c878|Forest:#228b22|Mint:#98ff98|Olive:#808000|Sage:#9caf88|Jade:#00a86b|Lime:#32cd32|Seafoam:#93e9be|Pine:#01796f|Moss:#8a9a5b|Pistachio:#93c572|Hunter:#355e3b|Basil:#5e8c31|Avocado:#568203|Fern:#4f7942|Celadon:#ace1af|Eucalyptus:#44d7a8|Matcha:#8ba870|Clover:#3ea055|Shamrock:#009e60|Artichoke:#8f9779|Cypress:#4d5d53|Spruce:#2e5948|Spring Bud:#a7fc00|Malachite:#0bda51"
 },
 {
 id: "blue",
 label: "Blue",
 preview: "#2563eb",
-shades: [
-{ name: "Sky Blue", hex: "#87ceeb" },
-{ name: "Royal Blue", hex: "#4169e1" },
-{ name: "Navy Blue", hex: "#000080" },
-{ name: "Cobalt Blue", hex: "#0047ab" },
-{ name: "Baby Blue", hex: "#89cff0" },
-{ name: "Teal Blue", hex: "#008080" }
-]
+originNote: "Clear sky scattering, ocean depths, denim dye, and cobalt mineral pigments.",
+items: "Sky Blue:#87ceeb|Royal Blue:#4169e1|Navy Blue:#000080|Cobalt:#0047ab|Baby Blue:#89cff0|Teal Blue:#008080|Cerulean:#007ba7|Turquoise:#40e0d0|Cyan:#00ffff|Denim:#1560bd|Steel Blue:#4682b4|Powder Blue:#b0e0e6|Azure:#007fff|Arctic Blue:#c6e6fb|Glacier:#78b1bf|Lagoon:#017f9c|Pacific:#1ca9c9|Slate Blue:#6a5acd|Ice Blue:#afeeee|Aegean:#4e6e81|Peacock:#005f69|Prussian:#003153|Ocean:#006994|Capri:#00bfff|Robin Egg:#00cccc"
 },
 {
 id: "indigo",
 label: "Indigo",
 preview: "#4f46e5",
-shades: [
-{ name: "Classic Indigo", hex: "#4b0082" },
-{ name: "Periwinkle", hex: "#8e82fe" },
-{ name: "Midnight Indigo", hex: "#2c2255" },
-{ name: "Slate Indigo", hex: "#5b6abf" },
-{ name: "Iris", hex: "#5a4fcf" },
-{ name: "Ultramarine", hex: "#3f00ff" }
-]
+originNote: "Deep blue-violet shades rooted in indigofera plant dye and dusk skies.",
+items: "Classic Indigo:#4b0082|Periwinkle:#8e82fe|Midnight:#2c2255|Slate Indigo:#5b6abf|Iris:#5a4fcf|Ultramarine:#3f00ff|Twilight:#4e5180|Cornflower:#6495ed|Majorelle:#6050dc|Egyptian Blue:#1034a6|Savoy Blue:#4b61d1|Sapphire:#082567|Han Purple:#5218fa|Blueberry:#4f86f7|Delft:#1f305e|Ink Blue:#1c2951|Nightfall:#252850|Hyacinth:#6c63ff|Dusk:#4b4e6d|Bluebell:#a2a2d0|Persian Blue:#1c39bb|Phthalo Blue:#000f89|Cosmic:#2e2d88|Aster:#5c58b6|Storm Indigo:#36416b"
 },
 {
 id: "violet",
 label: "Violet",
 preview: "#9333ea",
-shades: [
-{ name: "Lavender", hex: "#b57edc" },
-{ name: "Plum", hex: "#8e4585" },
-{ name: "Orchid", hex: "#da70d6" },
-{ name: "Amethyst", hex: "#9966cc" },
-{ name: "Magenta Violet", hex: "#ca1f7b" },
-{ name: "Grape", hex: "#6f2da8" }
-]
+originNote: "Short-wavelength floral tones from lavender, iris petals, and murex purple.",
+items: "Lavender:#b57edc|Plum:#8e4585|Orchid:#da70d6|Amethyst:#9966cc|Magenta:#ca1f7b|Grape:#6f2da8|Lilac:#c8a2c8|Mauve:#e0b0ff|Mulberry:#c54b8c|Eggplant:#614051|Wisteria:#c9a0dc|Fuchsia:#ff00ff|Heather:#b695c0|Thistle:#d8bfd8|Heliotrope:#df73ff|Byzantium:#702963|Boysenberry:#873260|fig:#5d3954|Peony:#de6fa1|Violet:#8f00ff|Pansy:#78184a|Raisin:#4a2545|Crocus:#9172ec|Ube:#8878c3|Jam:#67032f"
 }
 ];
+const RAINBOW_GROUPS = RAW_GROUPS.map((g) => ({
+id: g.id,
+label: g.label,
+preview: g.preview,
+originNote: g.originNote,
+shades: g.items.split("|").map((entry) => {
+const parts = entry.split(":");
+const rawName = parts.at(0);
+const name = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+return {
+name,
+hex: parts.at(1),
+groupLabel: g.label,
+originNote: g.originNote
+};
+})
+}));
 const ALL_SHADES = RAINBOW_GROUPS.flatMap((g) => g.shades);
-let activeGroupId = "red";
-let pins = [
-{ id: 1, name: "Rose Red", hex: "#c21e56" },
-{ id: 2, name: "Blood Red", hex: "#880808" }
-];
-let selectedPinId = 1;
-let nextPinId = 3;
-let wheelBrightness = 1;
-let draggingPinId = null;
+const openGroupIds = new Set(["red"]);
 function normalizeHex(hex) {
 let clean = hex.trim().replace(/^#/, "");
 if (/^[0-9a-f]{3}$/i.test(clean)) clean = clean.split("").map((c) => c + c).join("");
@@ -332,6 +436,33 @@ function labelForHex(hex) {
 const match = ALL_SHADES.find((s) => s.hex.toLowerCase() === hex.toLowerCase());
 return match ? match.name : hex.toUpperCase();
 }
+function createPin(id, name, hex) {
+const { r, g, b } = hexToRgb(hex);
+const hsv = rgbToHsv(r, g, b);
+return { id, name, hex, h: hsv.h, s: hsv.s };
+}
+let currentPage = 0;
+let pins = [
+createPin(1, "Rose Red", "#c21e56"),
+createPin(2, "Blood Red", "#880808")
+];
+let selectedPinId = 1;
+let nextPinId = 3;
+let wheelBrightness = 1;
+let draggingPinId = null;
+function makeCopyButton(label, getText) {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "btn-light";
+btn.textContent = label;
+btn.addEventListener("click", async (e) => {
+e.stopPropagation();
+await navigator.clipboard.writeText(getText());
+btn.textContent = "Copied";
+setTimeout(() => { btn.textContent = label; }, 1100);
+});
+return btn;
+}
 function parseColorInput(raw) {
 const text = raw.trim();
 if (!text) return null;
@@ -349,9 +480,10 @@ const hex = rgbToHex(r, g, b);
 return { name: labelForHex(hex), hex };
 }
 }
+const compact = text.replace(/\s+/g, "").toLowerCase();
 const probe = document.createElement("span");
 probe.style.color = "";
-probe.style.color = text;
+probe.style.color = compact;
 if (probe.style.color) {
 document.body.appendChild(probe);
 const computed = getComputedStyle(probe).color;
@@ -361,23 +493,67 @@ if (m) return { name: text, hex: rgbToHex(Number(m.at(1)), Number(m.at(2)), Numb
 }
 return null;
 }
-function switchView(viewName) {
-document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
-document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
-document.getElementById("view-" + viewName).classList.add("active");
-document.querySelector('.tab-btn[data-view="' + viewName + '"]').classList.add("active");
-if (viewName === "wheel") {
+const pagerViewport = document.getElementById("pager-viewport");
+const pagerTrack = document.getElementById("pager-track");
+function goToPage(index) {
+currentPage = index === 1 ? 1 : 0;
+pagerTrack.classList.remove("dragging");
+pagerTrack.style.transform = "translate3d(" + (-currentPage * 50) + "%, 0, 0)";
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+btn.classList.toggle("active", Number(btn.dataset.index) === currentPage);
+});
+if (currentPage === 1) {
 drawWheel();
 renderPins();
 }
 }
+const shadeSheet = document.getElementById("shade-sheet");
+const sheetBackdrop = document.getElementById("sheet-backdrop");
+function openShadeSheet(shade) {
+document.getElementById("sheet-swatch").style.background = shade.hex;
+document.getElementById("sheet-title").textContent = shade.name;
+document.getElementById("sheet-origin").textContent =
+"From: " + shade.groupLabel + " group (5×5 palette) — " + shade.originNote;
+document.getElementById("sheet-hex").textContent = shade.hex.toUpperCase();
+document.getElementById("sheet-rgb").textContent = formatRgb(shade.hex);
+const actions = document.getElementById("sheet-actions");
+actions.replaceChildren();
+const plotBtn = document.createElement("button");
+plotBtn.type = "button";
+plotBtn.className = "btn";
+plotBtn.textContent = "Plot on Color Circle";
+plotBtn.addEventListener("click", () => {
+closeShadeSheet();
+addOrFocusPin(shade.name, shade.hex);
+goToPage(1);
+});
+actions.append(
+makeCopyButton("Copy HEX", () => shade.hex.toUpperCase()),
+makeCopyButton("Copy RGB", () => formatRgb(shade.hex)),
+plotBtn
+);
+sheetBackdrop.classList.add("open");
+shadeSheet.classList.add("open");
+}
+function closeShadeSheet() {
+sheetBackdrop.classList.remove("open");
+shadeSheet.classList.remove("open");
+}
+document.getElementById("sheet-back-btn").addEventListener("click", closeShadeSheet);
+sheetBackdrop.addEventListener("click", closeShadeSheet);
 function renderGroups() {
-const grid = document.getElementById("group-grid");
-grid.replaceChildren();
+const list = document.getElementById("group-list");
+list.replaceChildren();
 RAINBOW_GROUPS.forEach((group) => {
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "group-tile";
+const isOpen = openGroupIds.has(group.id);
+const block = document.createElement("div");
+block.className = "group-block" + (isOpen ? " open" : "");
+const toggle = document.createElement("button");
+toggle.type = "button";
+toggle.className = "group-toggle";
+toggle.setAttribute("aria-expanded", String(isOpen));
+const left = document.createElement("div");
+left.className = "group-toggle-left";
 const swatch = document.createElement("div");
 swatch.className = "group-swatch";
 swatch.style.background = group.preview;
@@ -386,66 +562,40 @@ meta.className = "group-meta";
 const title = document.createElement("strong");
 title.textContent = group.label;
 const sub = document.createElement("span");
-sub.textContent = group.shades.length + " named shades";
+sub.textContent = "5×5 grid · " + group.shades.length + " shades";
 meta.append(title, sub);
-btn.append(swatch, meta);
-btn.addEventListener("click", () => {
-activeGroupId = group.id;
-renderShades();
-switchView("shades");
-});
-grid.appendChild(btn);
-});
+left.append(swatch, meta);
+const chevron = document.createElement("span");
+chevron.className = "chevron";
+chevron.textContent = isOpen ? "Hide" : "Show";
+toggle.append(left, chevron);
+toggle.addEventListener("click", () => {
+if (openGroupIds.has(group.id)) {
+openGroupIds.delete(group.id);
+block.classList.remove("open");
+toggle.setAttribute("aria-expanded", "false");
+chevron.textContent = "Show";
+} else {
+openGroupIds.add(group.id);
+block.classList.add("open");
+toggle.setAttribute("aria-expanded", "true");
+chevron.textContent = "Hide";
 }
-function makeCodeLine(labelText, valueText) {
-const line = document.createElement("div");
-line.className = "code-line";
-const label = document.createElement("span");
-label.textContent = labelText;
-const val = document.createElement("span");
-val.textContent = valueText;
-line.append(label, val);
-return line;
-}
-function renderShades() {
-const group = RAINBOW_GROUPS.find((g) => g.id === activeGroupId) || RAINBOW_GROUPS.at(0);
-document.getElementById("shade-title").textContent = group.label + " shades";
-document.getElementById("shades-tab").textContent = "2. " + group.label + " Shades";
-const grid = document.getElementById("shade-grid");
-grid.replaceChildren();
+});
+const matrix = document.createElement("div");
+matrix.className = "shade-matrix";
 group.shades.forEach((shade) => {
-const card = document.createElement("article");
-card.className = "shade-card";
-const colorBox = document.createElement("div");
-colorBox.className = "shade-color";
-colorBox.style.background = shade.hex;
-const body = document.createElement("div");
-body.className = "shade-body";
-const name = document.createElement("strong");
-name.textContent = shade.name;
-const actions = document.createElement("div");
-actions.className = "shade-actions";
-const copyBtn = document.createElement("button");
-copyBtn.type = "button";
-copyBtn.className = "btn-light";
-copyBtn.textContent = "Copy HEX";
-copyBtn.addEventListener("click", async () => {
-await navigator.clipboard.writeText(shade.hex.toUpperCase());
-copyBtn.textContent = "Copied";
-setTimeout(() => { copyBtn.textContent = "Copy HEX"; }, 1100);
+const tile = document.createElement("button");
+tile.type = "button";
+tile.className = "shade-tile";
+tile.style.background = shade.hex;
+tile.title = shade.name;
+tile.setAttribute("aria-label", shade.name + " " + shade.hex.toUpperCase());
+tile.addEventListener("click", () => openShadeSheet(shade));
+matrix.appendChild(tile);
 });
-const plotBtn = document.createElement("button");
-plotBtn.type = "button";
-plotBtn.className = "btn";
-plotBtn.textContent = "Plot on circle";
-plotBtn.addEventListener("click", () => {
-addOrFocusPin(shade.name, shade.hex);
-switchView("wheel");
-});
-actions.append(copyBtn, plotBtn);
-body.append(name, makeCodeLine("HEX", shade.hex.toUpperCase()), makeCodeLine("RGB", formatRgb(shade.hex)), actions);
-card.append(colorBox, body);
-grid.appendChild(card);
+block.append(toggle, matrix);
+list.appendChild(block);
 });
 }
 function addOrFocusPin(name, hex) {
@@ -453,7 +603,7 @@ const existing = pins.find((p) => p.hex.toLowerCase() === hex.toLowerCase());
 if (existing) {
 selectedPinId = existing.id;
 } else {
-const created = { id: nextPinId++, name, hex };
+const created = createPin(nextPinId++, name, hex);
 pins.push(created);
 selectedPinId = created.id;
 }
@@ -493,11 +643,9 @@ document.getElementById("pin-count").textContent = String(pins.length);
 pinLayer.replaceChildren();
 pinList.replaceChildren();
 pins.forEach((pin, idx) => {
-const { r, g, b } = hexToRgb(pin.hex);
-const { h, s } = rgbToHsv(r, g, b);
-const rad = (h * Math.PI) / 180;
-const x = radius + Math.cos(rad) * s * (radius - 2);
-const y = radius + Math.sin(rad) * s * (radius - 2);
+const rad = (pin.h * Math.PI) / 180;
+const x = radius + Math.cos(rad) * pin.s * (radius - 2);
+const y = radius + Math.sin(rad) * pin.s * (radius - 2);
 const dot = document.createElement("div");
 dot.className = "pin" + (pin.id === selectedPinId ? " selected" : "");
 dot.style.left = x + "px";
@@ -528,6 +676,8 @@ const codes = document.createElement("small");
 codes.textContent = pin.hex.toUpperCase() + " · " + formatRgb(pin.hex);
 meta.append(title, codes);
 left.append(badge, meta);
+const pinActions = document.createElement("div");
+pinActions.className = "shade-actions";
 const removeBtn = document.createElement("button");
 removeBtn.type = "button";
 removeBtn.className = "btn-light";
@@ -538,11 +688,16 @@ pins = pins.filter((p) => p.id !== pin.id);
 if (selectedPinId === pin.id) selectedPinId = pins.length ? pins.at(0).id : null;
 renderPins();
 });
+pinActions.append(
+makeCopyButton("Copy HEX", () => pin.hex.toUpperCase()),
+makeCopyButton("Copy RGB", () => formatRgb(pin.hex)),
+removeBtn
+);
 item.addEventListener("click", () => {
 selectedPinId = pin.id;
 renderPins();
 });
-item.append(left, removeBtn);
+item.append(left, pinActions);
 pinList.appendChild(item);
 });
 }
@@ -558,11 +713,13 @@ const { r, g, b } = hsvToRgb(hue, sat, wheelBrightness);
 const hex = rgbToHex(r, g, b);
 let target = pins.find((p) => p.id === pinId);
 if (!target) {
-target = { id: nextPinId++, name: labelForHex(hex), hex };
+target = { id: nextPinId++, name: labelForHex(hex), hex, h: hue, s: sat };
 pins.push(target);
 selectedPinId = target.id;
 draggingPinId = target.id;
 } else {
+target.h = hue;
+target.s = sat;
 target.hex = hex;
 target.name = labelForHex(hex);
 }
@@ -584,43 +741,106 @@ const pct = Number(e.target.value);
 wheelBrightness = pct / 100;
 document.getElementById("brightness-label").textContent = pct + "%";
 drawWheel();
+pins.forEach((pin) => {
+const rgb = hsvToRgb(pin.h, pin.s, wheelBrightness);
+pin.hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+pin.name = labelForHex(pin.hex);
 });
+renderPins();
+});
+
 document.getElementById("finder-form").addEventListener("submit", (e) => {
 e.preventDefault();
 const input = document.getElementById("color-query");
 const error = document.getElementById("finder-error");
 const parsed = parseColorInput(input.value);
 if (!parsed) {
-error.textContent = "Color not recognized. Try Rose Red, #ff5500, or 255, 85, 0.";
+error.textContent = "Color not recognized. Try Rose Red, misty rose, #ff5500, or 255, 85, 0.";
 return;
 }
 error.textContent = "";
 addOrFocusPin(parsed.name, parsed.hex);
 input.value = "";
 });
+
 document.getElementById("clear-pins-btn").addEventListener("click", () => {
 pins.length = 0;
 selectedPinId = null;
 draggingPinId = null;
 renderPins();
 });
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeActive = false;
+let swipeLockedHorizontal = false;
+let lastSwipeDx = 0;
+
+document.addEventListener("touchstart", (e) => {
+if (
+e.touches.length !== 1 ||
+shadeSheet.classList.contains("open") ||
+e.target.closest("#wheel-stage, input, button")
+) {
+swipeActive = false;
+return;
+}
+swipeActive = true;
+swipeLockedHorizontal = false;
+lastSwipeDx = 0;
+swipeStartX = e.touches.item(0).clientX;
+swipeStartY = e.touches.item(0).clientY;
+}, { passive: true });
+
+document.addEventListener("touchmove", (e) => {
+if (!swipeActive || e.touches.length !== 1) return;
+const dx = e.touches.item(0).clientX - swipeStartX;
+const dy = e.touches.item(0).clientY - swipeStartY;
+if (!swipeLockedHorizontal) {
+if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+if (Math.abs(dy) > Math.abs(dx)) {
+swipeActive = false;
+return;
+}
+swipeLockedHorizontal = true;
+pagerTrack.classList.add("dragging");
+}
+lastSwipeDx = dx;
+const width = pagerViewport.clientWidth || 1;
+const progress = Math.min(1, Math.abs(dx) / width);
+const blended = currentPage === 0 ? progress : 1 - progress;
+pagerTrack.style.transform = "translate3d(" + (-blended * 50) + "%, 0, 0)";
+}, { passive: true });
+
+document.addEventListener("touchend", () => {
+if (!swipeActive) return;
+swipeActive = false;
+if (!swipeLockedHorizontal) return;
+const width = pagerViewport.clientWidth || 1;
+if (Math.abs(lastSwipeDx) > width * 0.2) {
+goToPage(currentPage === 0 ? 1 : 0);
+} else {
+goToPage(currentPage);
+}
+}, { passive: true });
+
 document.querySelectorAll(".tab-btn").forEach((btn) => {
-btn.addEventListener("click", () => switchView(btn.dataset.view));
+btn.addEventListener("click", () => goToPage(Number(btn.dataset.index)));
 });
-document.getElementById("back-to-groups").addEventListener("click", () => switchView("groups"));
-document.getElementById("open-wheel-btn").addEventListener("click", () => switchView("wheel"));
+
 const datalist = document.getElementById("color-suggestions");
 ALL_SHADES.forEach((shade) => {
 const opt = document.createElement("option");
 opt.value = shade.name;
 datalist.appendChild(opt);
 });
+
 renderGroups();
-renderShades();
 drawWheel();
 renderPins();
-
 </script>
 </body>
 </html>
+
+
 

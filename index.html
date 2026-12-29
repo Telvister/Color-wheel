@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MyColorWheel — Color Explorer & Wheel</title>
+<title>Color Wheel — Color Explorer & Wheel</title>
 <style>
 :root {
 --bg: #f5f6fa;
@@ -233,12 +233,12 @@ justify-content: space-between;
 <main class="app">
 <header>
 <div>
-<h1>My Color Wheel</h1>
-<p>Tap any square in a 5×5 group for details.Drag sideways to slide to the Color Circle.</p>
+<h1>Color Wheel</h1>
+<p>Tap any square in a 5×5 group for details.Drag sideways to slide to the Color Wheel.</p>
 </div>
 <nav class="nav-tabs" aria-label="Pages">
 <button class="tab-btn active" data-index="0" type="button">1. Color Groups</button>
-<button class="tab-btn" data-index="1" type="button">2. Color Circle (<span id="pin-count">2</span>)</button>
+<button class="tab-btn" data-index="1" type="button">2. Color Wheel (<span id="pin-count">2</span>)</button>
 </nav>
 </header>
 
@@ -248,7 +248,7 @@ justify-content: space-between;
 <div class="card">
 <div class="section-top">
 <h2>Color Groups</h2>
-<span class="swipe-tip">Swipe left or right to slide to Color Circle</span>
+<span class="swipe-tip">Swipe left or right to slide to Color Wheel</span>
 </div>
 <div id="group-list" class="group-list"></div>
 </div>
@@ -269,17 +269,17 @@ justify-content: space-between;
 </div>
 <div style="display:grid; gap:10px;">
 <div class="section-top">
-<h2>Multi-pin Color Wheel</h2>
+<h2>Multi-pin Color Circle</h2>
 <span class="swipe-tip">Swipe left or right to slide back</span>
 </div>
 <p class="hint">
-Drag any numbered dot directly on the wheel, or enter a shade name, CSS color, HEX (<code>#880808</code>), or RGB (<code>136, 8, 8</code>).
+Drag any numbered pin directly on the wheel.Enter a shade name, CSS color, HEX or RGB.
 </p>
 <form id="finder-form" class="finder-form">
 <input id="color-query" type="text" list="color-suggestions" placeholder="e.g., Blood Red, misty rose, #c21e56" required />
 <datalist id="color-suggestions"></datalist>
 <button class="btn" type="submit">Add Pin</button>
-<button class="btn-light" id="clear-pins-btn" type="button">Clear all</button>
+<button class="btn-light" id="clear-pins-btn" type="button">Clear All</button>
 </form>
 <p id="finder-error" class="error"></p>
 
